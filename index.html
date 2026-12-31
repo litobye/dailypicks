@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>dailypicks</title>
-<meta name="description" content="每天逛逛酷澎熱銷商品。含酷澎分潤連結。">
+<meta name="description" content="每天挑幾件扯價商品。含酷澎分潤連結。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--card:#f3f3f1}
@@ -10,30 +10,57 @@ body{margin:0;background:#fff;color:#0b0b0b;font:16px/1.5 Figtree,"Noto Sans TC"
 header,main,footer{max-width:560px;margin:auto;padding-inline:16px}
 header{padding-block:12px 10px}
 #logo{width:34px;height:34px;display:block}
-h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
-.big{background:#000;color:#fff;border-radius:26px;padding:18px 10px 18px}
+.big{background:var(--card);border-radius:26px;padding:4px 10px 12px;margin-top:28px}
 .ad{height:360px;border-radius:6px;background:#fff;overflow:hidden}
-.big h2{margin:14px 10px 0;font-size:20px;line-height:1.3;font-weight:700}
+.big h2{margin:14px 8px 12px;font-size:20px;line-height:1.3;font-weight:700}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:14px -16px 0;padding:3px 16px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;min-height:44px;padding-inline:19px;border:0;border-radius:22px;background:var(--card);color:inherit;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
 .tabs button[aria-pressed=true]{background:#000;color:#fff}
 footer{padding-block:28px 40px;font-size:12px;line-height:1.7;color:#a3a39e;text-align:center}
 </style></head><body>
-<header><svg id="logo" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(38 24 24)"><path d="M24 2c7 6 10 13 10 21 0 5-1 9-3 13H17c-2-4-3-8-3-13 0-8 3-15 10-21z" fill="#0b0b0b"/><path d="M14 23c-5 3-7 7-7 13l8-3zM34 23c5 3 7 7 7 13l-8-3z" fill="#0b0b0b"/><circle cx="24" cy="19" r="4.600" fill="#fff"/><path d="M20 39h8c0 3-2 5-4 8-2-3-4-5-4-8z" fill="#a3a39e"/></g></svg><h1>dailypicks</h1></header>
 <main>
+<div class="deals">
+<style>
+.deals{padding-top:16px}
+.deals h1{margin:10px 0 12px;font-size:26px;line-height:1.15;font-weight:700}
+.deals #logo{width:34px;height:34px}
+.deals ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.deals a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;background:#f3f3f1;border-radius:24px;padding:10px 16px 10px 10px;color:inherit;text-decoration:none}
+.deals li:first-child a{background:#000;color:#fff}
+.deals .pic{height:128px;border-radius:16px;background:#fff;display:grid;place-items:center}
+.deals svg{width:80px;height:80px}
+.deals h3{margin:0 0 6px;font-size:15px;line-height:1.4;font-weight:500}
+.deals .r{display:flex;justify-content:space-between;align-items:end;gap:8px}
+.deals .off{font-size:44px;line-height:1;font-weight:700;letter-spacing:-.03em}.deals .off small{font-size:18px;margin-left:2px}
+.deals .pr{text-align:end;font-size:22px;line-height:1.2;font-weight:700}
+.deals s{display:block;font-size:13px;font-weight:500;color:#6a6a66}.deals li:first-child s{color:#a9a9a4}
+.end svg{filter:grayscale(1);opacity:.35}.end h3{color:#74746f}
+.gone{border:1px solid #cfcfca;border-radius:10px;padding:3px 12px;font-size:14px;font-weight:600;color:#74746f}
+.more{margin:6px 0 0;font-size:13px;line-height:1.5;color:#6a6a66}.deals li:first-child .more{color:#c9c9c4}
+.none{padding:36px 0;text-align:center;color:#74746f}.none svg{width:140px;height:auto}.none p{margin:12px 0 0}
+</style>
+<svg id="logo" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(38 24 24)"><path d="M24 2c7 6 10 13 10 21 0 5-1 9-3 13H17c-2-4-3-8-3-13 0-8 3-15 10-21z" fill="#0b0b0b"/><path d="M14 23c-5 3-7 7-7 13l8-3zM34 23c5 3 7 7 7 13l-8-3z" fill="#0b0b0b"/><circle cx="24" cy="19" r="4.600" fill="#fff"/><path d="M20 39h8c0 3-2 5-4 8-2-3-4-5-4-8z" fill="#a3a39e"/></g></svg><h1>今日扯價：</h1>
+<ul id="deals">
+<!-- 扯價商品：一件一個 li。data-until = 看到價格的時間 + 24 小時，過了自動消失。價格一律照商品頁填 -->
+<li data-until="2027-01-01T10:59:00+08:00"><a href="https://coupa.ng/csl1oj" rel="sponsored noopener" target="_blank"><div class="pic"><svg viewBox="0 0 100 100"><g transform="rotate(-14 50 50)"><rect x="10" y="24" width="80" height="54" rx="8" fill="#e9ecee"/><path d="M18 24h64a8 8 0 0 1 8 8v3H10v-3a8 8 0 0 1 8-8z" fill="#2f8fd0"/><path d="M10 45h80v11H10z" fill="#f3cf4c"/><path d="M10 56h80v11H10z" fill="#ef8a74"/><path d="M10 67h80v3a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="#a52a5f"/><path d="M26 24v54M42 24v54M58 24v54M74 24v54" stroke="#fff" stroke-width="1.500" opacity=".55"/></g></svg></div><div><h3>Coleman 露營毯 天際</h3><div class="r"><span class="off">4<small>折</small></span><span class="pr"><s>$1,250</s>$500</span></div><p class="more">10:59 剩 7 件，WOW 會員 $400</p></div></a></li>
+</ul>
+<div class="none" id="none" hidden><svg viewBox="0 0 200 160" aria-hidden="true" fill="none" stroke="#b9b9b4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M82 48l7 54M106 48l3 54M130 48l-2 54M153 48l-7 54M63 66h107M68 85h97" stroke="#d6d6d2" stroke-width="3"/><path d="M20 24h20c5 0 8 3 9 7l19 77c1 5 5 8 10 8h80M54 46h122l-15 58H69"/><circle cx="86" cy="136" r="9" fill="#b9b9b4"/><circle cx="146" cy="136" r="9" fill="#b9b9b4"/></svg><p>目前沒有特價唷</p></div>
+</div>
 <script src="https://ads-partners.tw.coupang.com/g.js"></script>
 <!-- 每個分類一張大卡：複製整段 section，換 data-tab、標題和 id -->
-<section class="big" data-tab="食品"><div class="ad"><script>
+<section class="big" data-tab="食品"><h2>大家都在買：食品</h2><div class="ad"><script>
 window.PartnersCoupang&&new PartnersCoupang.G({"id":2910,"template":"carousel","trackingCode":"AF8893295","width":"100%","height":"360","tsource":""});
-</script></div><h2>食品熱銷</h2></section>
+</script></div></section>
 <nav class="tabs" id="tabs" aria-label="分類" hidden></nav>
 </main>
-<footer>含酷澎分潤連結，介意者可另做搜尋唷</footer>
+<footer>賣完隨時會回價，最後更新 12.31 11:09:37<br>含酷澎分潤連結，介意者可另做搜尋唷</footer>
 <script>
 {
+for(const l of document.querySelectorAll('#deals li'))if(Date.now()>Date.parse(l.dataset.until))l.remove();
+document.getElementById('none').hidden=!!document.querySelector('#deals li');
 const S=[...document.querySelectorAll('section[data-tab]')],N=document.getElementById('tabs');
 N.innerHTML=S.map((s,i)=>`<button data-i="${i}">${s.dataset.tab}</button>`).join('');
 N.hidden=S.length<2;
