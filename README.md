@@ -1,1 +1,1 @@
-# coupang100
+# dailypicks
